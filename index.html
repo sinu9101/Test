@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>농수산물 단가 - 가락동농수산물시장 농산물 시세</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- 헤더 -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="header-icon">
+                    <i class="fas fa-seedling"></i>
+                </div>
+                <div class="header-text">
+                    <h1>농수산물 매일 도매시세</h1>
+                    <p class="subtitle">매일 아침 도매시장에서 경매로 거래된 주요 제품들의 가격(시세) 정보를 일자별, 품목별로 간편하게 보실 수 있습니다.</p>
+                    <p class="subtitle">가격정보는 엑셀파일로 쉽게 다운로드 하실 수 있습니다.</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 메인 컨텐츠 -->
+    <main class="container">
+        <!-- 날짜별로 선택 -->
+        <section class="section">
+            <h2><i class="fas fa-calendar-alt"></i> 날짜별로 선택</h2>
+            
+            <div class="date-selector">
+                <label for="datePicker"><i class="far fa-calendar"></i> 날짜 선택:</label>
+                <input type="date" id="datePicker" class="date-input">
+            </div>
+            
+            <div class="category-selector">
+                <label><i class="fas fa-filter"></i> 카테고리 선택:</label>
+                <div class="category-options">
+                    <label class="category-option">
+                        <input type="radio" name="category" value="all" checked>
+                        <span><i class="fas fa-th"></i> 전체</span>
+                    </label>
+                    <label class="category-option">
+                        <input type="radio" name="category" value="agricultural">
+                        <span><i class="fas fa-seedling"></i> 농산물</span>
+                    </label>
+                    <label class="category-option">
+                        <input type="radio" name="category" value="livestock">
+                        <span><i class="fas fa-utensils"></i> 축산물</span>
+                    </label>
+                    <label class="category-option">
+                        <input type="radio" name="category" value="seafood">
+                        <span><i class="fas fa-fish"></i> 수산물</span>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="button-group">
+                <button type="button" id="viewPricesBtn" class="btn-primary"><i class="fas fa-search"></i> 조회</button>
+                <button type="button" id="exportBtn" class="btn-secondary"><i class="fas fa-file-excel"></i> 엑셀파일다운</button>
+            </div>
+            
+            <p class="notice"><i class="fas fa-info-circle"></i> [참고] 일요일, 신정, 설연휴(3일), 추석연휴(3일)에는 가락시장의 정기휴일이므로 가격 데이터가 없습니다.</p>
+        </section>
+
+        <!-- 가격 테이블 -->
+        <section class="section">
+            <h2 id="tableTitle"><i class="fas fa-table"></i> 농수산물 시장 경매 가격</h2>
+            <div class="table-container">
+                <table id="priceTable" class="price-table">
+                    <thead>
+                        <tr>
+                            <th><i class="fas fa-box"></i> 품목명</th>
+                            <th><i class="fas fa-ruler"></i> 기준단위</th>
+                            <th><i class="fas fa-star"></i> 등급</th>
+                            <th><i class="fas fa-won-sign"></i> 평균가</th>
+                            <th><i class="far fa-calendar"></i> 날짜</th>
+                        </tr>
+                    </thead>
+                    <tbody id="priceTableBody">
+                        <tr>
+                            <td colspan="5" class="empty-message"><i class="fas fa-inbox"></i> 날짜를 선택하고 조회 버튼을 클릭하세요.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 검색 -->
+        <section class="section">
+            <h2><i class="fas fa-search"></i> 검색</h2>
+            <div class="search-box">
+                <div class="search-input-wrapper">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="searchInput" placeholder="품목검색" class="search-input">
+                </div>
+                <button type="button" id="searchBtn" class="search-btn"><i class="fas fa-search"></i> 검색</button>
+            </div>
+        </section>
+
+        <!-- 품목별로 찾기 -->
+        <section class="section">
+            <h2><i class="fas fa-list"></i> 품목별로 찾기</h2>
+            <div class="alphabet-nav" id="alphabetNav">
+                <a href="#" data-letter="가">가</a>
+                <a href="#" data-letter="나">나</a>
+                <a href="#" data-letter="다">다</a>
+                <a href="#" data-letter="라">라</a>
+                <a href="#" data-letter="마">마</a>
+                <a href="#" data-letter="바">바</a>
+                <a href="#" data-letter="사">사</a>
+                <a href="#" data-letter="아">아</a>
+                <a href="#" data-letter="자">자</a>
+                <a href="#" data-letter="차">차</a>
+                <a href="#" data-letter="카">카</a>
+                <a href="#" data-letter="타">타</a>
+                <a href="#" data-letter="파">파</a>
+                <a href="#" data-letter="하">하</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- 푸터 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p class="footer-text"><i class="fas fa-database"></i> 농산물 가격 정보는 서울시농수산식품공사에서 제공하는 공공데이터를 기반으로 합니다.</p>
+                <p class="copyright"><i class="far fa-copyright"></i> Copyright © 농수산물 단가 All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/app.js"></script>
+</body>
+</html>
+

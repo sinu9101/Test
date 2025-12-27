@@ -1,0 +1,19 @@
+{
+  "name": "garak-price-clone",
+  "version": "1.0.0",
+  "description": "가락동농수산물시장 가격 정보 사이트",
+  "scripts": {
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:backend": "cd backend && npm run dev",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "build": "cd frontend && npm run build && cd ../backend && npm run build",
+    "scrape": "cd scraper && npm run start"
+  },
+  "keywords": ["농수산물", "가격", "가락시장"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
+

@@ -1,0 +1,46 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Item {
+  id          Int      @id @default(autoincrement())
+  name        String   // 품목명 (예: "고구마", "감자")
+  category    String?  // 카테고리 (예: "채소", "과일")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  prices      Price[]
+  
+  @@index([name])
+  @@index([category])
+  @@map("items")
+}
+
+model Price {
+  id          Int      @id @default(autoincrement())
+  itemId      Int
+  item        Item     @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  
+  itemName    String   // 세부 품목명 (예: "고구마", "호박밤 고구마")
+  unit        String   // 기준단위 (예: "10키로상자")
+  grade       String   // 등급 (특, 상, 중, 하)
+  price       Int      // 평균가 (원)
+  date        DateTime // 거래 일자
+  
+  createdAt   DateTime @default(now())
+  
+  @@index([itemId])
+  @@index([date])
+  @@index([itemName])
+  @@unique([itemName, unit, grade, date])
+  @@map("prices")
+}
+
